@@ -1,0 +1,14 @@
+artifact_uri: file:C:/Users/Naga Pradyumna/Downloads/ML Ops Assignment 1 Shalu/heart-disease-mlops-shalu/mlruns/435250265873762434/738783885c144ce2bd8a5df0a8d6c12b/artifacts
+end_time: 1780301715298
+entry_point_name: ''
+experiment_id: '435250265873762434'
+lifecycle_stage: active
+run_id: 738783885c144ce2bd8a5df0a8d6c12b
+run_name: XGBoost_Classifier
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1780301705619
+status: 3
+tags: []
+user_id: Naga Pradyumna

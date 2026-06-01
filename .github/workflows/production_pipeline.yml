@@ -1,0 +1,64 @@
+name: MLOps Production Pipeline
+
+on:
+  push:
+    branches: [ master, main ]
+  pull_request:
+    branches: [ master, main ]
+
+jobs:
+  code_quality_and_tests:
+    runs-on: ubuntu-22.04
+    
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Setup Python Environment
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.9'
+        
+    - name: Install Project Dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+        
+    - name: Verify Code Formatting (Black)
+      run: |
+        black --check app core tests notebooks
+        
+    - name: Run Data Ingestion
+      run: |
+        python core/ingest.py
+        
+    - name: Execute Model Training (MLflow)
+      env:
+        MLFLOW_ALLOW_FILE_STORE: 'true'
+      run: |
+        python core/train_models.py
+        
+    - name: Execute Test Suite (Pytest)
+      env:
+        PYTHONPATH: .
+      run: |
+        pytest tests/
+        
+    - name: Container Image Build
+      run: |
+        docker build -t shalu-ml-app:latest .
+        
+    - name: Security Scan (Trivy)
+      uses: aquasecurity/trivy-action@master
+      with:
+        image-ref: 'shalu-ml-app:latest'
+        format: 'table'
+        exit-code: '0'
+        ignore-unfixed: true
+        vuln-type: 'os,library'
+        severity: 'CRITICAL,HIGH'
+
+    - name: Upload Final Model
+      uses: actions/upload-artifact@v4
+      with:
+        name: xgboost-classifier
+        path: core/models/final_classifier.pkl

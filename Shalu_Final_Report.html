@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; max-width: 800px; margin: 0 auto; padding: 20px; color: #2c3e50; }
+        h1, h2, h3 { color: #2980b9; }
+        pre { background-color: #ecf0f1; padding: 10px; border-radius: 5px; overflow-x: auto; border-left: 4px solid #3498db; }
+        img { max-width: 100%; height: auto; border: 1px solid #bdc3c7; margin: 10px 0; border-radius: 4px; box-shadow: 2px 2px 5px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body>
+    <h1>MLOps Experimental Learning Assignment: Heart Disease Prediction</h1>
+<h2>1. Setup and Install Instructions</h2>
+<p>To set up the environment and run this project, follow these steps:</p>
+<pre><code class="language-bash"># Clone the repository
+git clone &lt;repository_url&gt;
+cd heart-disease-mlops-shalu
+
+# Create and activate virtual environment
+python -m venv venv
+source venv/Scripts/activate  # On Windows
+
+# Install dependencies
+pip install -r requirements.txt
+
+# Run the complete pipeline
+python core/ingest.py
+python notebooks/visualize.py
+python core/train_models.py
+
+# Run tests
+pytest tests/
+
+# Run the API server locally
+python app/server.py
+</code></pre>
+<h2>2. EDA and Modelling Choices</h2>
+<p><strong>Exploratory Data Analysis (EDA):</strong>
+- Data was acquired natively using <code>requests</code> from the UCI ML Repository URL.
+- EDA involved checking class balance, plotting histograms of numerical features to understand distributions, and generating a correlation heatmap.
+- Visualizations were customized using <code>ggplot</code> styles and the <code>viridis</code>/<code>Spectral</code> colormaps to ensure clarity and originality. </p>
+<h3>Class Balance</h3>
+<p><img src="screenshots/target_distribution.png" width="400"></p>
+<h3>Histograms</h3>
+<p><img src="screenshots/feature_histograms.png" width="600"></p>
+<h3>Correlation Heatmap</h3>
+<p><img src="screenshots/pearson_correlation.png" width="600"></p>
+<p><strong>Modeling Choices:</strong>
+- <strong>Data Preprocessing:</strong> Min-Max scaling was applied using <code>sklearn.preprocessing.MinMaxScaler</code> to normalize numerical features.
+- <strong>Models:</strong> Two distinct models were evaluated:
+  1. <strong>Support Vector Machine (SVC):</strong> With an RBF kernel.
+  2. <strong>XGBoost Classifier:</strong> A powerful gradient boosting tree model.
+- <strong>Selection:</strong> XGBoost demonstrated robust performance across metrics like precision, recall, and ROC-AUC, hence it was selected as the final model to serve.</p>
+<h2>3. Experiment Tracking Summary</h2>
+<ul>
+<li><strong>MLflow</strong> was utilized to track experiments.</li>
+<li>A local file-based tracking URI <code>file:./mlruns</code> was configured.</li>
+<li>For each model, we logged Parameters (Model algorithm, scaling method, hyperparameters), Metrics (Accuracy, Precision, Recall, and AUC), and Artifacts.</li>
+</ul>
+<h2>4. Architecture Diagram</h2>
+<pre><code class="language-text">[UCI Cleveland Data] --&gt; [core/ingest.py] --&gt; [Processed Data]
+                                                      |
+                                                      v
+                                              [core/train_models.py] &lt;---&gt; [MLflow]
+                                                      |
+                                                      v
+                                        [core/models/final_classifier.pkl]
+                                                      |
+                                                      v
+                                                [Flask API]
+                                                      |
+                                                      v
+[GitHub Actions (CI/CD)] ---&gt; Security Scan ---&gt; Build Docker 
+                                                      |
+                                                      v
+                                           [Kubernetes Deployment]
+                                            /                  \
+                                   [Prometheus]             [Load Balancer]
+</code></pre>
+<h2>5. CI/CD and Deployment Workflow Screenshots</h2>
+<p>A GitHub actions pipeline is defined in <code>.github/workflows/production_pipeline.yml</code>. It performs:
+- Code Linting with <code>black</code>
+- Data Processing
+- Model Training
+- Pytest execution
+- Docker image building
+- <strong>Trivy Vulnerability Scanning</strong></p>
+<p>Deployment manifests are present in <code>k8s/</code> containing Deployment, Prometheus, and LoadBalancer Service definitions.</p>
+<h2>6. Link to Code Repository</h2>
+<p>The complete code structure is available locally in the <code>heart-disease-mlops-shalu</code> directory and follows standard GitHub repository structures.</p>
+</body>
+</html>

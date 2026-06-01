@@ -1,0 +1,9 @@
+artifact_location: file:C:/Users/Naga Pradyumna/Downloads/ML Ops Assignment 1 Shalu/heart-disease-mlops-shalu/mlruns/435250265873762434
+creation_time: 1780301692184
+effective_trace_archival_retention: null
+experiment_id: '435250265873762434'
+last_update_time: 1780301692184
+lifecycle_stage: active
+name: Shalu_Heart_Disease_Project
+trace_location: null
+workspace: default

@@ -1,0 +1,10 @@
+artifact_location: file:C:/Users/Naga Pradyumna/Downloads/ML Ops Assignment 1 Shalu/heart-disease-mlops-shalu/mlruns/435250265873762434/models/m-6969d6dc57b04287aa1f201b58c6478c/artifacts
+creation_timestamp: 1780301693378
+experiment_id: '435250265873762434'
+last_updated_timestamp: 1780301705539
+model_id: m-6969d6dc57b04287aa1f201b58c6478c
+model_type: null
+name: model
+source_run_id: 2da6f321bfba413cb00e94696904f291
+status: 2
+status_message: null

@@ -1,0 +1,14 @@
+artifact_uri: file:C:/Users/Naga Pradyumna/Downloads/ML Ops Assignment 1 Shalu/heart-disease-mlops-shalu/mlruns/435250265873762434/2da6f321bfba413cb00e94696904f291/artifacts
+end_time: 1780301705603
+entry_point_name: ''
+experiment_id: '435250265873762434'
+lifecycle_stage: active
+run_id: 2da6f321bfba413cb00e94696904f291
+run_name: SVM_Classifier
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1780301693175
+status: 3
+tags: []
+user_id: Naga Pradyumna
