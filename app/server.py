@@ -86,9 +86,10 @@ def predict():
             "thal",
         ]
         if not all(field in data for field in required_fields):
-            return jsonify(
-                {"error": f"Missing required fields: {required_fields}"}
-            ), 400
+            return (
+                jsonify({"error": f"Missing required fields: {required_fields}"}),
+                400,
+            )
 
         # To match EXACTLY the columns from training, we pull them dynamically
         # or use df exactly
